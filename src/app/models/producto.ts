@@ -1,6 +1,6 @@
 export interface Producto {
   id: number;
-  nombre: string;
+  nombreArticulo: string;
   precio: number;
-  stock: number;
+  existencia: number;
 }

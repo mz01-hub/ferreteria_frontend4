@@ -1,19 +1,46 @@
-<section class="page">
-  <h2>Inventario</h2>
+<section class="page container">
+  <div class="header-actions">
+    <h2>Inventario de Artículos</h2>
+    <a routerLink="/productos/nuevo" class="btn btn-primary">Nuevo Artículo</a>
+  </div>
 
   @if (cargando) {
-    <p>Cargando productos...</p>
+    <div class="alert info">Cargando productos...</div>
   } @else if (error) {
-    <p>{{ error }}</p>
+    <div class="alert danger">{{ error }}</div>
   } @else {
-    <div class="grid">
-      @for (producto of productos; track producto.id) {
-        <article class="card">
-          <h3>{{ producto.nombre }}</h3>
-          <p><strong>Precio:</strong> ${{ producto.precio }}</p>
-          <p><strong>Stock:</strong> {{ producto.stock }}</p>
-        </article>
-      }
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (producto of productos; track producto.id) {
+            <tr>
+              <td>{{ producto.id }}</td>
+              <td>{{ producto.nombreArticulo }}</td>
+              <td>${{ producto.precio }}</td>
+              <td>
+                <span class="badge" [class.low-stock]="producto.existencia < 10">{{ producto.existencia }}</span>
+              </td>
+              <td>
+                <a [routerLink]="['/productos/editar', producto.id]" class="btn btn-sm btn-secondary">Editar</a>
+                <button (click)="eliminarProducto(producto.id)" class="btn btn-sm btn-danger">Eliminar</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="text-center">No hay productos registrados.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </div>
   }
 </section>
